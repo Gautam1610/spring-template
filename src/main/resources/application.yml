@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: spring-template
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/spring_template}
+    username: ${DB_USERNAME:spring}
+    password: ${DB_PASSWORD:spring}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    show-sql: ${JPA_SHOW_SQL:true}
+    hibernate:
+      ddl-auto: ${HIBERNATE_DDL_AUTO:update}
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: ${HIBERNATE_FORMAT_SQL:true}
+
+server:
+  port: ${SERVER_PORT:8080}

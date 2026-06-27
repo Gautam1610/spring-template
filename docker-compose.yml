@@ -1,0 +1,24 @@
+name: spring-template
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: spring-template-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-spring_template}
+      POSTGRES_USER: ${DB_USERNAME:-spring}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-spring}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres-data:
